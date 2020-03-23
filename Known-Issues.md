@@ -6,7 +6,7 @@ Usually happens if you kill the app and launch it again. Or if the app crashes a
 
 ### [Crash on VM launch](https://github.com/utmapp/UTM/issues/95)
 
-Cause currently unknown. Please help us if you know any information about why this happens on some devices.
+Some resigning services and app improperly signs UTM. AppCake is an example of this. Use another app/service to resign (details in the README). If you’re running a jailbroken device you do not need to resign the .ipa release and can install it directly.
 
 ### No network connection
 
