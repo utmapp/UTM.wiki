@@ -30,6 +30,11 @@ When you download and run the latest Spice guest tools from [here](https://www.s
 3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
 4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
 
+
+## Modern web browser
+Firefox ESR 52.9.0 is the most modern web browser that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that block malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is compatible with Firefox 52.9.
+
+
 # ArchLinux aarch64
 Running aarch64 (ARM64) machines in QEMU requires supplying kernel and RAM disk images in addition to a disk image. If you download the official ArchLinux image from [here](https://github.com/utmapp/vm-downloads/releases/tag/archlinux-arm64) and you run a system update, you won't be able to boot the VM again unless you follow these steps:
 
