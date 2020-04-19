@@ -1,0 +1,48 @@
+# Windows XP
+
+## WebDAV shared folders
+Windows XP only allows mapping webdav network drives on port 80. That's a problem, because SPICE webdav service  runs on port 9843.
+
+To successfully map a shared folder from within Windows XP, follow these steps:
+1) Download SPICE webdav daemon v2.2 (newer versions don't work on XP) from [here](https://www.spice-space.org/download/windows/spice-webdavd/). Pay attention to download the correct version for your architecture (x86 vs x64)
+2) Install the package, reboot the VM
+3) Open Services (run `services.msc`) and Stop & Disable the "Spice webdav proxy" service
+4) Create a file called `service.bat` containing the following line and copy it to `C:\Program Files\SPICE webdavd` folder:
+`"C:\Program Files\SPICE webdavd\bin\spice-webdavd.exe" -p 80 --no-service`
+5) Create a file called `invisible.vbs` containing the following line and copy it to `C:\Program Files\SPICE webdavd` folder:
+`CreateObject("Wscript.Shell").Run """" & WScript.Arguments(0) & """", 0, False`
+6) Create a new shortcut (by right clicking on empty area in any folder and going New -> Shortcut. Paste the following as the location.
+`wscript.exe "C:\Program Files\SPICE webdavd\invisible.vbs" "C:\Program Files\SPICE webdavd\service.bat"`
+7) Move the newly created shortcut to your startup folder (by navigating to `shell:startup` in Windows Explorer)
+8) Shut the VM down
+9) Open VM's Configuration in UTM and go to Sharing -> Enable Directory Sharing. Click Path and create a folder, e.g. `WebDAV`
+10) Open the Files app, and go to On My iPad -> UTM -> WebDAV -> Create a new folder, e.g. `Shared`. Optionally, copy a picture to the new folder.
+11) Start the VM again, and open the following URL in a web browser [http://localhost:80/**Shared**](http://localhost:80/Shared). You should see a directory listing containing the test file you copied to the folder in the previous step. Notice that we use the name of the subfolder and not the name of the folder you selected in VM's Configuration.
+12) At this point you should be able to use the same URL to map the network drive in My Computer.
+
+
+## Clipboard sync
+When you download and run the latest Spice guest tools from [here](https://www.spice-space.org/download/windows/spice-guest-tools/), you'll get the following error message if you're using 64-bit version of Windows XP: "Windows XP 64 bit is an unsupported Windows version". Fortunately it is still possible to get the syncing to work:
+
+1) Extract the installation package using 7-Zip inside your Downloads folder
+2) Open Device Manager, and you'll see a PCI device without a driver. Right click it, and choose to manually update the driver. The following folder contains Windows XP x64 compatible driver:
+`C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\drivers\vioserial\2k3\amd64\`
+3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
+4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
+
+# ArchLinux aarch64
+Running aarch64 (ARM64) machines in QEMU requires supplying kernel and RAM disk images in addition to a disk image. If you download the official ArchLinux image from [here](https://github.com/utmapp/vm-downloads/releases/tag/archlinux-arm64) and you run a system update, you won't be able to boot the VM again unless you follow these steps:
+
+1) Run `nano /etc/pacman.conf` and edit one line in the file so it says `SigLevel = Never`.
+2) Run `pacman -Suy`. Pacman has a peculiarity of having just 10 second timeout, so it is possible that some of the packages will fail to download on the first try. Simply keep running this command until all packages successfully download and install.
+3) You'll notice, that during the installation the following two files were created: `/boot/Image` and `/boot/initramfs-linux.img`. These are the new kernel and RAM disks we need to use for subsequent boots.
+4) You can choose any other method of extracting those files from the VM, but the easiest is to use scp to copy these files to a second machine (e.g. your Mac).
+
+`scp /boot/Image user@192.168.1.70:~`
+
+`scp /boot/initramfs-linux.img user@192.168.1.70:~`
+
+5) Shut down the VM by running `poweroff`
+6) Copy the `Image` and `initramfs-linux.img` to the UTM folder on your iPhone/iPad
+7) Open the Configuration of the aarch64 VM, go to Drives/Images and select select `Image` as the Linux Kernel, and `initramfs-linux.img` as Linux RAM Disk.
+8) Boot the VM, it is now up to date. You'll have to repeat these steps every time a Linux firmware package gets updated by pacman.
