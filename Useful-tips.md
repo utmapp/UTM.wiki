@@ -7,12 +7,18 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 1) Download SPICE webdav daemon v2.2 (newer versions don't work on XP) from [here](https://www.spice-space.org/download/windows/spice-webdavd/). Pay attention to download the correct version for your architecture (x86 vs x64)
 2) Install the package, reboot the VM
 3) Open Services (run `services.msc`) and Stop & Disable the "Spice webdav proxy" service
-4) Create a file called `service.bat` containing the following line and copy it to `C:\Program Files\SPICE webdavd` folder:
+4) Create a file called `service.bat` containing the following line and copy it to `C:\Program Files\SPICE webdavd\` folder:
+
 `"C:\Program Files\SPICE webdavd\bin\spice-webdavd.exe" -p 80 --no-service`
-5) Create a file called `invisible.vbs` containing the following line and copy it to `C:\Program Files\SPICE webdavd` folder:
+
+5) Create a file called `invisible.vbs` containing the following line and copy it to `C:\Program Files\SPICE webdavd\` folder:
+
 `CreateObject("Wscript.Shell").Run """" & WScript.Arguments(0) & """", 0, False`
-6) Create a new shortcut (by right clicking on empty area in any folder and going New -> Shortcut. Paste the following as the location.
+
+6) Create a new shortcut (by right clicking on empty area in any folder and going New -> Shortcut. Paste the following as the location:
+
 `wscript.exe "C:\Program Files\SPICE webdavd\invisible.vbs" "C:\Program Files\SPICE webdavd\service.bat"`
+
 7) Move the newly created shortcut to your startup folder (by navigating to `shell:startup` in Windows Explorer)
 8) Shut the VM down
 9) Open VM's Configuration in UTM and go to Sharing -> Enable Directory Sharing. Click Path and create a folder, e.g. `WebDAV`
@@ -24,24 +30,24 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 ## Clipboard sync
 When you download and run the latest Spice guest tools from [here](https://www.spice-space.org/download/windows/spice-guest-tools/), you'll get the following error message if you're using 64-bit version of Windows XP: "Windows XP 64 bit is an unsupported Windows version". Fortunately it is still possible to get the syncing to work:
 
-1) Extract the installation package using 7-Zip inside your Downloads folder
-2) Open Device Manager, and you'll see a PCI device without a driver. Right click it, and choose to manually update the driver. The following folder contains Windows XP x64 compatible driver:
+1) Extract the downloaded installation exe file inside your Downloads folder using 7-Zip
+2) Open Device Manager and you'll see a PCI device without a driver. Right click it, and choose to manually update driver. The following folder contains Windows XP x64 compatible driver:
 `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\drivers\vioserial\2k3\amd64\`
 3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
 4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
 
 
 ## Modern web browser
-Firefox ESR 52.9.0 is the most modern web browser that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that block malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is compatible with Firefox 52.9.
+Firefox ESR 52.9.0 is the most modern web browser that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that blocks malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is still compatible with Firefox 52.9.
 
 
 # ArchLinux aarch64
-Running aarch64 (ARM64) machines in QEMU requires supplying kernel and RAM disk images in addition to a disk image. If you download the official ArchLinux image from [here](https://github.com/utmapp/vm-downloads/releases/tag/archlinux-arm64) and you run a system update, you won't be able to boot the VM again unless you follow these steps:
+Running aarch64 (ARM64) machines in QEMU requires supplying kernel and RAM disk images in addition to a disk image. If you download the official UTM ArchLinux image from [here](https://github.com/utmapp/vm-downloads/releases/tag/archlinux-arm64) and you run a system update, you won't be able to boot the VM again unless you follow these steps:
 
-1) Run `nano /etc/pacman.conf` and edit one line in the file so it says `SigLevel = Never`.
+1) Run `nano /etc/pacman.conf` and edit one line in the file so it says `SigLevel = Never`. (This step is not necessary if you did all the work to make signature verification work. If you didn't, this is the convenient way.)
 2) Run `pacman -Suy`. Pacman has a peculiarity of having just 10 second timeout, so it is possible that some of the packages will fail to download on the first try. Simply keep running this command until all packages successfully download and install.
-3) You'll notice, that during the installation the following two files were created: `/boot/Image` and `/boot/initramfs-linux.img`. These are the new kernel and RAM disks we need to use for subsequent boots.
-4) You can choose any other method of extracting those files from the VM, but the easiest is to use scp to copy these files to a second machine (e.g. your Mac).
+3) You'll notice, that during the update the following two files are created: `/boot/Image` and `/boot/initramfs-linux.img`. These are the new kernel and RAM disks we need to use for subsequent boots.
+4) You can choose any other method of extracting these files from the VM, but the easiest way is to use scp to copy these files to a second machine (e.g. your Mac).
 
 `scp /boot/Image user@192.168.1.70:~`
 
