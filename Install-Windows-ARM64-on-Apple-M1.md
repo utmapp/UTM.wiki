@@ -45,3 +45,11 @@
 ![Step 9](images/windows_screen_9.png)
 
 Note that due to libslirp limitations, `ping` will not work and so Windows may think that there is still no internet connection.
+
+## Troubleshooting
+
+### VM runs too slow or will not boot
+
+On older builds of UTM, the hypervisor is not enabled automatically. From the menu bar, go to UTM -> Preferences (Cmd+,) and if you have these options, make sure "use hypervisor" is checked.
+
+![Preferences](images/preferences_screen.png)
