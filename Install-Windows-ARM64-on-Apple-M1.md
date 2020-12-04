@@ -4,7 +4,7 @@
 
 * [UTM](https://github.com/utmapp/UTM/releases) (v2.0.13 or higher)
 * [Windows for ARM](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64) (build 20231 or higher)
-* [VirtIO Drivers](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/latest-virtio/virtio-win.iso) (v0.1.190 or higher)
+* [VirtIO Drivers](https://github.com/utmapp/qemu/releases/download/v5.2.0-rc3-asi/virtio-win-arm64-0.1.190-signed.iso) (v0.1.190 or higher)
 
 ## Instructions
 
@@ -40,18 +40,8 @@
 
 ![Step 8](images/windows_screen_8.png)
 
-9. Once installation is complete and you've logged in, right click the Start button and open Command Prompt (Admin).
+9. Once installation is complete and you've logged in, we can proceed to install the network driver. With the VirtIO driver ISO mounted in the D: drive, open Windows Explorer and browse to `D:\`. Right click `netkvm.inf` and select Install.
 
 ![Step 9](images/windows_screen_9.png)
 
-10. Type in `bcdedit.exe -set TESTSIGNING ON` and press enter to enable unauthorized device drivers. Reboot the VM from the start menu.
-
-![Step 10](images/windows_screen_10.png)
-
-11. After rebooting, we can proceed to install the network driver. With the VirtIO driver ISO mounted in the D:\ drive, open Windows Explorer and browse to `D:\NetKVM\w10\ARM64`. Right click `netkvm.inf` and select Install.
-
-![Step 11](images/windows_screen_11.png)
-
-12. Select Install from the security pop-up. You should now be connected to the internet. Note that due to libslirp limitations, `ping` will not work and so Windows may think that there is still no internet connection.
-
-![Step 12](images/windows_screen_12.png)
+Note that due to libslirp limitations, `ping` will not work and so Windows may think that there is still no internet connection.
