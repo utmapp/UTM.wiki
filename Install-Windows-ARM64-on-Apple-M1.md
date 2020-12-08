@@ -50,6 +50,6 @@ Note that due to libslirp limitations, `ping` will not work and so Windows may t
 
 ### VM runs too slow or will not boot
 
-On older builds of UTM, the hypervisor is not enabled automatically. From the menu bar, go to UTM -> Preferences (Cmd+,) and if you have these options, make sure "use hypervisor" is checked.
+On older builds of UTM, the hypervisor is not enabled automatically. From the menu bar, go to UTM -> Preferences (Cmd+,) and if you have these options, make sure "use hypervisor" is checked. If it is already checked **uncheck and check it again**.
 
 ![Preferences](images/preferences_screen.png)

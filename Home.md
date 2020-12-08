@@ -2,4 +2,4 @@
 * [Install Guide](https://getutm.app/install/)
 * [Known Issues](Known%20Issues)
 * [Install Ubuntu ARM64 on Apple M1](Install%20Ubuntu%20ARM64%20on%20Apple%20M1)
-* [Install Windows ARM64 on Apple M1](Install%20Ubuntu%20ARM64%20on%20Apple%20M1)
+* [Install Windows ARM64 on Apple M1](Install%20Windows%20ARM64%20on%20Apple%20M1)
