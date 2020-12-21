@@ -2,7 +2,7 @@
 
 ## Downloads
 
-* [UTM](https://github.com/utmapp/UTM/releases) (v2.0.13 or higher)
+* [UTM](https://github.com/utmapp/UTM/releases) (v2.0.15 or higher)
 * [Ubuntu Server for ARM](https://ubuntu.com/download/server/arm) (20.04.1 or higher)
 
 ## Instructions
@@ -49,10 +49,14 @@ $ sudo reboot
 
 (Note `tasksel` may fail the first time and you can just run it again.)
 
-## Troubleshooting
+## Enable clipboard and directory sharing
 
-### VM runs too slow or will not boot
+With the VM turned off, open the settings, and make sure these two options are checked.
 
-On older builds of UTM, the hypervisor is not enabled automatically. From the menu bar, go to UTM -> Preferences (Cmd+,) and if you have these options, make sure "use hypervisor" is checked. If it is already checked **uncheck and check it again**.
+![Sharing](images/ubuntu_screen_sharing.png)
 
-![Preferences](images/preferences_screen.png)
+```
+$ sudo apt install spice-vdagent spice-webdavd
+```
+
+Your shared directory shows up as a WebDAV server on `http://127.0.0.1:9843/`. You can use a WebDAV client to access it, or `mount.davfs` to mount it.
