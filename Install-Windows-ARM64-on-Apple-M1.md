@@ -2,9 +2,9 @@
 
 ## Downloads
 
-* [UTM](https://github.com/utmapp/UTM/releases) (v2.0.13 or higher)
+* [UTM](https://github.com/utmapp/UTM/releases) (v2.0.15 or higher)
 * [Windows for ARM](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64) (build 20231 or higher)
-* [VirtIO Drivers](https://github.com/utmapp/qemu/releases/download/v5.2.0-rc3-asi/virtio-win-arm64-0.1.190-signed.iso) (v0.1.190 or higher)
+* [SPICE Guest Tools](https://github.com/utmapp/qemu/releases/download/v5.2.0-asi/spice-guest-tools-0.164.exe) (v0.164 or higher)
 
 ## Instructions
 
@@ -32,7 +32,7 @@
 
 ![Step 6](images/windows_screen_6.png)
 
-7. Save the VM, and select it in the sidebar. On the bottom right, click Browse and select the VirtIO drivers ISO.
+7. Save the VM, and select it in the sidebar. On the bottom right, click Browse and select the SPICE guest tools ISO.
 
 ![Step 7](images/windows_screen_7.png)
 
@@ -40,16 +40,30 @@
 
 ![Step 8](images/windows_screen_8.png)
 
-9. Once installation is complete and you've logged in, we can proceed to install the network driver. With the VirtIO driver ISO mounted in the D: drive, open Windows Explorer and browse to `D:\`. Right click `netkvm.inf` and select Install.
+9. Once installation is complete and you've logged in, we can proceed to install the guest tools. With the ISO mounted in the D: drive, open Windows Explorer and browse to `D:\`. Run `spice-guest-tools-xxx.exe` which should install all drivers along with QEMU agent, SPICE agent (for copy/paste and dynamic resolution), and shared directory.
 
 ![Step 9](images/windows_screen_9.png)
 
 Note that due to libslirp limitations, `ping` will not work and so Windows may think that there is still no internet connection.
 
-## Troubleshooting
+### Enable Higher Resolutions
 
-### VM runs too slow or will not boot
+10. After installing the SPICE guest tools, go to the desktop, right click anywhere, and choose Display Settings.
 
-On older builds of UTM, the hypervisor is not enabled automatically. From the menu bar, go to UTM -> Preferences (Cmd+,) and if you have these options, make sure "use hypervisor" is checked. If it is already checked **uncheck and check it again**.
+![Step 10](images/windows_screen_10.png)
 
-![Preferences](images/preferences_screen.png)
+11. Scroll down to "Multiple displays" and select "Show only on 1". The mouse might be stuck in the second display so you will have to use the keyboard to confirm and then restart.
+
+![Step 11](images/windows_screen_11.png)
+
+### Share files with host
+
+12. With the VM shut down, open the settings and go to the Sharing tab. Make sure "Enable directory sharing" is checked.
+
+![Step 12](images/windows_screen_12.png)
+
+13. Under "Shared Directory" click Browse and select the directory to share with the VM.
+
+![Step 13](images/windows_screen_13.png)
+
+Once booted, with the SPICE guest tools installed, the shared directory should show up as a Network Drive.
