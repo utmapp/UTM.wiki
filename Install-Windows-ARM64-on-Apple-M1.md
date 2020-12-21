@@ -4,7 +4,7 @@
 
 * [UTM](https://github.com/utmapp/UTM/releases) (v2.0.15 or higher)
 * [Windows for ARM](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewARM64) (build 20231 or higher)
-* [SPICE Guest Tools](https://github.com/utmapp/qemu/releases/download/v5.2.0-asi/spice-guest-tools-0.164.exe) (v0.164 or higher)
+* [SPICE Guest Tools](https://github.com/utmapp/qemu/releases/download/v5.2.0-asi/spice-guest-tools-0.164.iso) (v0.164 or higher)
 
 ## Instructions
 
