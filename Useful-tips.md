@@ -26,6 +26,11 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 11) Start the VM again, and open the following URL in a web browser [http://localhost:80/**Shared**](http://localhost:80/Shared). You should see a directory listing containing the test file you copied to the folder in the previous step. Notice that we use the name of the subfolder and not the name of the folder you selected in VM's Configuration.
 12) At this point you should be able to use the same URL to map the network drive in My Computer.
 
+## Modern web browser
+[K-Meleon](http://kmeleonbrowser.org) is an up-to-date web browser that runs well on Windows XP. It used to be based on the same "Gecko" browser engine like [Firefox](https://mozilla.org/firefox) but has moved on to the alternative "Goanna" engine. This means it's less stable than more mainstream browsers. However it is a great option on Windows XP guests as it supports the latest SSL standards. The latest version at the time of writing is [76.4.3 from February 12, 2021](http://kmeleonbrowser.org/forum/read.php?19,154431). Whenever a new version becomes available, this is usually announced on the [home page of the project](http://kmeleonbrowser.org).
+
+Firefox ESR 52.9.0 is the last version of Mozilla Firefox that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that blocks malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is still compatible with Firefox 52.9.
+
 # Linux
 
 ## Mounting webdav shares
@@ -69,10 +74,6 @@ When you download and run the latest Spice guest tools from [here](https://www.s
 `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\drivers\vioserial\2k3\amd64\`
 3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
 4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
-
-
-## Modern web browser
-Firefox ESR 52.9.0 is the most modern web browser that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that blocks malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is still compatible with Firefox 52.9.
 
 
 # ArchLinux aarch64
