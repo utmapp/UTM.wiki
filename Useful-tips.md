@@ -46,7 +46,7 @@ You can safely unmount by executing `sudo umount /mnt/dav`
    ```bash
    cat << EOF | sudo tee -a /etc/fstab
    
-   # personal webdav
+   # UMT webdav server
    http://localhost:9843 /mnt/dav davfs _netdev,user,uid=sausage,gid=sausage 0 0
    EOF
    ```
@@ -54,7 +54,7 @@ You can safely unmount by executing `sudo umount /mnt/dav`
    ```bash
    cat << EOF | sudo tee -a /etc/davfs2/secrets
    
-   # personal webdav, nextcloud application password
+   # fake credentials for UMT webdav server
    /mnt/dav hello world
    EOF
    ```
