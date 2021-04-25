@@ -26,6 +26,29 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 11) Start the VM again, and open the following URL in a web browser [http://localhost:80/**Shared**](http://localhost:80/Shared). You should see a directory listing containing the test file you copied to the folder in the previous step. Notice that we use the name of the subfolder and not the name of the folder you selected in VM's Configuration.
 12) At this point you should be able to use the same URL to map the network drive in My Computer.
 
+# Linux
+
+## Mounting webdav shares
+This guides targets Ubuntu/Debian, so please adjust accordingly wherever appropriate. Adapted from [this guide](https://sleeplessbeastie.eu/2017/09/04/how-to-mount-webdav-share/)
+### Ad-hoc, manually
+1. Install `dav2fs` (`sudo apt install dav2fs`)
+1. Make mount folder (`sudo mkdir -p /mnt/dav` or any other dir you want)
+1. Mount folder (`sudo mount -t davfs -o noexec http://localhost:9843 /mnt/dav`)
+   - When asked for credentials, do not enter any and just press `ENTER`
+You can safely unmount by executing `sudo umount /mnt/dav`
+
+
+### Permanently via `fstab`
+1. Add fstab entry to your mount. Replace `sausage` with the local user of your choice, or remove the `uid` and `gid` options entirely to mount as `root`.
+   Remove `noauto` if you'd like this to be mounted on boot
+   ```bash
+   cat << EOF | sudo tee -a /etc/fstab
+   
+   # personal webdav
+   http://localhost:9843 /mnt/dav davfs _netdev,noauto,user,uid=sausage,gid=sausage 0 0
+   EOF
+   ```
+1. Run `sudo mount /mnt/dav`
 
 ## Clipboard sync
 When you download and run the latest Spice guest tools from [here](https://www.spice-space.org/download/windows/spice-guest-tools/), you'll get the following error message if you're using 64-bit version of Windows XP: "Windows XP 64 bit is an unsupported Windows version". Fortunately it is still possible to get the syncing to work:
