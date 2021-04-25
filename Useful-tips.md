@@ -40,13 +40,14 @@ For both of these, you will need to install `dav2fs` (`sudo apt install dav2fs`)
 You can safely unmount by executing `sudo umount /mnt/dav`
 
 ### Permanently via `fstab`
-1. Add fstab entry to your mount. Replace `sausage` with the local user of your choice, or remove the `uid` and `gid` options entirely to mount as `root`.
-   Remove `noauto` if you'd like this to be mounted on boot
+1. Add fstab entry to your mount.
+   - Replace `sausage` with the local user of your choice, or remove the `uid` and `gid` options entirely to mount as `root`.
+   - Add `noauto` to the options if you'd like this to **not** be mounted on boot
    ```bash
    cat << EOF | sudo tee -a /etc/fstab
    
    # personal webdav
-   http://localhost:9843 /mnt/dav davfs _netdev,noauto,user,uid=sausage,gid=sausage 0 0
+   http://localhost:9843 /mnt/dav davfs _netdev,user,uid=sausage,gid=sausage 0 0
    EOF
    ```
 1. Run `sudo mount /mnt/dav`
