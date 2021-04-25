@@ -30,13 +30,14 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 
 ## Mounting webdav shares
 This guides targets Ubuntu/Debian, so please adjust accordingly wherever appropriate. Adapted from [this guide](https://sleeplessbeastie.eu/2017/09/04/how-to-mount-webdav-share/)
+
+For both of these, you will need to install `dav2fs` (`sudo apt install dav2fs`).
+
 ### Ad-hoc, manually
-1. Install `dav2fs` (`sudo apt install dav2fs`)
 1. Make mount folder (`sudo mkdir -p /mnt/dav` or any other dir you want)
 1. Mount folder (`sudo mount -t davfs -o noexec http://localhost:9843 /mnt/dav`)
    - When asked for credentials, do not enter any and just press `ENTER`
 You can safely unmount by executing `sudo umount /mnt/dav`
-
 
 ### Permanently via `fstab`
 1. Add fstab entry to your mount. Replace `sausage` with the local user of your choice, or remove the `uid` and `gid` options entirely to mount as `root`.
