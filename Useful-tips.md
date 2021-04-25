@@ -50,6 +50,15 @@ You can safely unmount by executing `sudo umount /mnt/dav`
    http://localhost:9843 /mnt/dav davfs _netdev,user,uid=sausage,gid=sausage 0 0
    EOF
    ```
+1. Add fake credentials line into the dav2fs secrets to prevent the auth prompt from blocking the mount
+   ```bash
+   cat << EOF | sudo tee -a /etc/davfs2/secrets
+   
+   # personal webdav, nextcloud application password
+   /mnt/dav hello world
+   EOF
+   ```
+
 1. Run `sudo mount /mnt/dav`
 
 ## Clipboard sync
