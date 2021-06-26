@@ -21,13 +21,13 @@ These must be run on all supported platforms.
 Status Intel | Status M1 | Status iOS | Status iPad | Test Name  | Expected Behavior | Config | Failure Reasons
 :-:|:-:|:-:|:-:|-|-|-|-
 ✔| ✔| ✔| ✔| Test Launching UTM | The App Launches Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Windows 98 | The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Windows XP | The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Windows 7 | The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Windows 10 | The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Arch Linux | The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Alpine Linux| The OS Runs Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching Ubuntu 20.04.2.0 LTS | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 98 with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows XP with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 7 with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 10 with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Arch Linux with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Alpine Linux with default image | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Ubuntu 20.04.2.0 LTS with default image | The OS Runs Successfully | N/A | N/A
 
 
 ## Important Tests
