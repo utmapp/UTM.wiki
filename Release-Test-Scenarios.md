@@ -42,11 +42,11 @@ Status Intel | Status M1 | Status iOS | Status iPad |  Test Name  | Expected Beh
 
 Status Intel | Status M1 | Status iOS | Status iPad |  Test Name  | Expected Behavior | Config | Failure Reasons
 :-:|:-:|:-:|:-:|-|-|-|-
-✔| ✔| ✔| ✔| Test USB Input on Windows XP | USB Input is functional | N/A | N/A
-✔| ✔| ✔| ✔| Test Network Connection on Windows XP | Network Connection is functional | N/A | N/A
-✔| ✔| ✔| ✔| Test Mouse on Windows XP | Mouse Input is functional | N/A | N/A
-✔| ✔| ✔| ✔| Test Keyboard on Windows XP | Keyboard Input is functional | N/A | N/A
-✔| ✔| ✔| ✔| Test Sound on Windows XP | Sound Output is functional | N/A | N/A
+✔| ✔| ✔| ✔| Test USB Input on Windows XP | USB Input is functional | TBD | N/A
+✔| ✔| ✔| ✔| Test Network Connection on Windows XP | Network Connection is functional | TBD | N/A
+✔| ✔| ✔| ✔| Test Mouse on Windows XP | Mouse Input is functional | TBD | N/A
+✔| ✔| ✔| ✔| Test Keyboard on Windows XP | Keyboard Input is functional | TBD | N/A
+✔| ✔| ✔| ✔| Test Sound on Windows XP | Sound Output is functional | TBD | N/A
 
 ## Required Resources
 ### Operating Systems
