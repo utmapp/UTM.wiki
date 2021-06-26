@@ -21,8 +21,13 @@ These must be run on all supported platforms.
 Status Intel | Status M1 | Status iOS | Status iPad | Test Name  | Expected Behavior | Config | Failure Reasons
 :-:|:-:|:-:|:-:|-|-|-|-
 ✔| ✔| ✔| ✔| Test Launching UTM | The App Launches Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching UTM | The App Launches Successfully | N/A | N/A
-✔| ✔| ✔| ✔| Test Launching UTM | The App Launches Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 98 | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows XP | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 7 | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Windows 10 | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Arch Linux | The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Alpine Linux| The OS Runs Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test Launching Ubuntu 20.04.2.0 LTS | The OS Runs Successfully | N/A | N/A
 
 
 ## Important Tests
@@ -30,7 +35,8 @@ These tests should be run on Fully Supported Platforms given available time
 
 Status Intel | Status M1 | Status iOS | Status iPad |  Test Name  | Expected Behavior | Config | Failure Reasons
 :-:|:-:|:-:|:-:|-|-|-|-
-✔| ✔| ✔| ✔| Test Launching UTM | The App Launches Successfully | N/A | N/A
+✔| ✔| ✔| ✔| Test attached Drives | The drive is recognized | N/A | N/A
+✔| ✔| ✔| ✔| Test enabled Debug Logging | The Logging is received successfully | Settings>QEMU>Debug Logging>Enable | N/A
 
 ## Optional Tests
 
@@ -43,11 +49,13 @@ Status Intel | Status M1 | Status iOS | Status iPad |  Test Name  | Expected Beh
 ✔| ✔| ✔| ✔| Test Sound on Windows XP | Sound Output is functional | N/A | N/A
 
 ## Required Resources
-Resource | Link or Download
--|-
-Windows 98 ISO | [link](link.com)
-Windows XP ISO | [link](link.com)
-Windows 7 ISO | [link](link.com)
-Windows 10 ISO | [link](link.com)
-MacOS ?? ISO | [link](link.com)
-Arch ISO | [link](link.com)
+### Operating Systems
+Resource | AMD64 | ARM64
+-|-|-
+Windows 98 ISO | [dead link](link.com)
+Windows XP ISO | [dead link](link.com)
+Windows 7 ISO | [dead link](link.com)
+Windows 10 ISO | [dead link](link.com)
+MacOS ?? ISO | [dead link](link.com)
+Arch ISO | [dead link](link.com)
+Ubuntu Desktop 20.04.2.0 LTS | [AMD64](https://ubuntu.com/download/desktop/thank-you?version=20.04.2.0&architecture=amd64)
