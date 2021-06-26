@@ -35,7 +35,7 @@ These tests should be run on Fully Supported Platforms given available time
 
 Status Intel | Status M1 | Status iOS | Status iPad |  Test Name  | Expected Behavior | Config | Failure Reasons
 :-:|:-:|:-:|:-:|-|-|-|-
-✔| ✔| ✔| ✔| Test attached Drives | The drive is recognized | N/A | N/A
+✔| ✔| ✔| ✔| Test attached Drives | The drive is recognized | TBD | N/A
 ✔| ✔| ✔| ✔| Test enabled Debug Logging | The Logging is received successfully | Settings>QEMU>Debug Logging>Enable | N/A
 
 ## Optional Tests
