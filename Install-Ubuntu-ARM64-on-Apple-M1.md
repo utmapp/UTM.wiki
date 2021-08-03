@@ -60,3 +60,7 @@ $ sudo apt install spice-vdagent spice-webdavd
 ```
 
 Your shared directory shows up as a WebDAV server on `http://127.0.0.1:9843/`. You can use a WebDAV client to access it, or `mount.davfs` to mount it.
+
+## Note on Ubuntu Server 18.04
+
+[According to a user](https://github.com/utmapp/UTM/issues/2685#issuecomment-887775741), Ubuntu Server 18.04 will install with these instructions, as well. However it requires "Console only mode" to be selected in the Display configuration.
