@@ -19,6 +19,13 @@ Please check [the issues page](https://github.com/utmapp/UTM/issues) for all kno
 *Issue*: UTM VM files are always stored on the device's internal storage.  
 *Reason*: Due to the Apple Sandbox restrictions it's [not currently possible](https://github.com/utmapp/UTM/issues/132) to run VMs that are not stored in the UTM app folder. On Mac [this issue](https://github.com/utmapp/UTM/issues/1205) tracks this problem, as well.
 
+### Can‘t SSH into VM even though Port Forwarding is enabled (2.1.2 and older)
+
+*Issue*: After enabling port forwarding for SSH, the SSH connection from host to guest fails with an authentication or reset error.  
+*Reason*: A bug in the emulated networking that affects UTM 2.1.2 and earlier, as well as 2.2.0 or later on macOS lower than 11.3.  
+*Fix (macOS)*: Update to macOS 11.3 or later and UTM 2.2.0 or later.  
+*Note*: It is not possible to forward a port if you are using bridged network mode. If using bridged networking, simply connect to the VM using the VM’s IP.  
+
 ## iOS-specific
 
 ### [Warning alert & black screen when starting a VM](https://github.com/utmapp/UTM/issues/2271)
