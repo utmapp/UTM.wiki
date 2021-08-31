@@ -72,3 +72,7 @@ iOS has more limitations than macOS, so it's not currently feasible to run more 
 ### Problems on macOS Monterey (Beta)
 
 Monterey is not supported by UTM yet. There will be an [update](https://github.com/utmapp/UTM/releases) at some point, which might take some time to become available even after macOS Monterey is released.
+
+### If the VM Crashes soon after being started, it might even crash after the desktop of the guest is shown or while installing the OS from the iso file
+
+If you see the error similar to  "vmx_write_mem: mmu_gva_to_gpa ffff926cbd201000 failed" in your logs then you must manually specify the CPU model which most closely matches the mac's. Do a ``sysctl -a | grep machdep.cpu.brand_string`` and then you should see the CPU type of the machine. For me it is, "machdep.cpu.brand_string: Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz" . In UTM go to the System tab and click "Show Advanced Settings". On there find your particular CPU type and select it. Click Save and start the VM again. This should fix the issue. Note that when the VM crash it might incorrectly display the reason for the crash to be "Please use disable-ticketing=on instead" and the debug log explains why -  "the short-form boolean option 'disable-ticketing' is deprecated". But this isn't the cause of the crash so can be safely ignored. 
