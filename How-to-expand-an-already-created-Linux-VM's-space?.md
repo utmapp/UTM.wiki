@@ -1,0 +1,23 @@
+1. You already have a VM created (or having used the prebuilt images). You must shut the VM down. Resize the hard disk from the settings. And save the changes.
+2. You must now boot from a live Linux ISO (set it to be the first in the boot order)
+3. Now we will resize the partition size
+
+```
+sudo fdisk -l # List the partition tables 
+sudo fdisk /dev/sda # replace /dev/sda with the device whose partition you want to resize (of type Linux filesystem)
+# You should get a prompt "Command (m for help):" 
+Enter "p" to list the partitions # Identify the partition number you want to resize.  
+# Delete that partition
+Enter "d" , and enter the desired partition number
+# Use the option n to create a new partition. 
+Follow the prompts, make sure that you create it with the same starting disk sector as before and leave the last sector as what fdisk recommends by hitting enter
+#  Check the partition table to ensure that the partitions are created as required using the p option.
+Make sure everything is OK
+# Write the changes with the w option when you are sure they are correct.
+Then run fsck on that partition "e2fsck /dev/sda2" for example
+# Resize the filesystem now so that it expands so you can use the extra space
+resize2fs /dev/sda2 # Replace /dev/sda2 with your partition 
+# Check if now you have more storage space
+You can use your graphical user environment or run df -H. 
+```
+
