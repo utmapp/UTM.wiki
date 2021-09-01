@@ -36,3 +36,7 @@ resize2fs /dev/sda2 # Replace /dev/sda2 with your partition  (this is for ext2/3
 You can use your graphical user environment or run df -H. 
 ```
 
+Following correspondence with @SugarRayLua additions
+
+- an Ubuntu Live ISO would do
+- As for resizing I was not aware of the lack of easy way to do it via UTM - so I suggest shut the vm, locate the .qcow2 file.
