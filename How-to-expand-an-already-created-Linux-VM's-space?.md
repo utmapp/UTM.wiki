@@ -39,8 +39,8 @@ You can use your graphical user environment or run df -H.
 Following correspondence with @SugarRayLua additions
 
 - an Ubuntu Live ISO would do
-- As for resizing I was not aware of the lack of easy way to do it via UTM - so I suggest shut the vm, locate the .qcow2 file.
-- qemu-img resize image.qcow2 +SIZE (where SIZE is the size (e.g. 10G for 10 gibibytes).) 
+- As for resizing I was not aware of the lack of easy way to do it via UTM - so I suggest shut the vm, locate the .qcow2 file. (It will be in `~/Library/Containers/com.utmapp.UTM/Data/Documents/{NAME_OF_YOUR_VM}/Images/`)
+- `qemu-img resize image.qcow2 +SIZE` (where SIZE is the size (e.g. 10G for 10 gibibytes).) 
 - And then follow the instructions to resize the partition to make use of the extra virtual hard drive space (the .qcow2 expansion) and resizing the filesystem for the same. 
 
 
