@@ -1,0 +1,25 @@
+The URL scheme `utm` is associated with the UTM app. To launch or bring to foreground UTM, open the URL `utm://` (for example Safari, Shortcuts "Open URL" action, Automator).
+
+## Supported Commands
+
+Commands marked ⚠️ can result in data loss or corruption in the guest VM, as the VM is shut down improperly.
+
+| Command | Parameter(s) | Result | Example |
+|-|-|-|-|
+| `start` | name of the VM | The VM with the provided name is started, if it's not already started. | `utm://start?name=Ubuntu%2020.04` |
+| `stop` | name of the VM | The VM with the provided name is stopped immediately. ⚠️ | `utm://stop?name=Ubuntu%2020.04` |
+| `restart` | name of the VM | The VM with the provided name is stopped immediately, then started again. ⚠️ | `utm://restart?name=Ubuntu%2020.04` |
+| `pause` | name of the VM | The VM with the provided name is paused. (not supported for all VMs) | `utm://pause?name=Ubuntu%2020.04` |
+| `resume` | name of the VM | The VM with the provided name is resumed (un-paused). | `utm://resume?name=Ubuntu%2020.04` |
+| `sendText` | name of the VM and text to be typed in the VM | The VM with the provided name receives the supplied text as keyboard input. | `utm://sendText?name=Ubuntu%2020.04&text=abcdef` (types "abcdef" in the VM) |
+| `click` | name of the VM, position to click, optional: mouse button to click (left/middle/right, default left) | The VM with the provided name receives a mouse click down and up event at the specified pixel location. | `utm://click?name=Ubuntu%2020.04&x=10&y=125&button=right` (right clicks at (10/125) in the VM) |
+
+## URL Parameter Encoding
+
+The parameters like `name`, `text` need to be URL encoded so they are received correctly. For example, if the VM "Ubuntu 20.04" should be addressed, the name parameter is "Ubuntu%2020.04". You can use apps like [Boop](https://apps.apple.com/app/id1518425043) or websites like [DuckDuckGo](https://duckduckgo.com/?q=URL+encode+Ubuntu+20.04&t=h_&ia=answer) or [Dan's Tools URL Encode Decode](https://www.url-encode-decode.com) to perform the encoding.
+
+## UTM for Mac Automation using Automator
+
+Here is an example Workflow created in Automator:
+
+TBC
