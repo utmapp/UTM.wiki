@@ -15,6 +15,12 @@ Commands marked ⚠️ can result in data loss or corruption in the guest VM, as
 | `click` | `name` of the VM, `x` and `y` position to click, optional: mouse `button` to click (left/middle/right, default left) | The VM with the provided name receives a mouse click down and up event at the specified pixel location. | `utm://click?name=Ubuntu%2020.04&x=10&y=125&button=right` (right clicks at (10/125) in the VM) |
 | `downloadVM` | `url` to the VM, must be ZIP file of a `.utm` package (URL must contain `.zip`). | Downloads the ZIP file (progress shown in UTM with cancel button), then extracts and imports the contained `.utm` file. | `utm://downloadVM?url=https%3A%2F%2Fchrisp.cafe%2FUTM%2FXP.zip` (downloads a VM template for Windows XP) |
 
+Note on the `sendText` action: you can send [ASCII Control Codes](https://jkorpela.fi/chars/c0.html) to the VM, here are some common ones:
+- Esc is `%1b`
+- Delete (backspace) is `%08`
+- Tab is `%09`
+- Enter is `%0D`
+
 ## URL Parameter Encoding
 
 The parameters like `name`, `text`, and `url` need to be URL encoded so they are received correctly. For example, if the VM "Ubuntu 20.04" should be addressed, the name parameter is "Ubuntu%2020.04". You can use apps like [Boop](https://apps.apple.com/app/id1518425043) or websites like [DuckDuckGo](https://duckduckgo.com/?q=URL+encode+Ubuntu+20.04&t=h_&ia=answer) or [Dan's Tools URL Encode Decode](https://www.url-encode-decode.com) to perform the encoding.
