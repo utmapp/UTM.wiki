@@ -58,7 +58,8 @@ With the VM turned off, open the settings, and make sure these two options are c
 ```
 $ sudo apt install spice-vdagent spice-webdavd
 ```
-You may also need to install davfs2, use 'sudo apt install davfs2' .
+You may also need to install davfs2, use `sudo apt install davfs2` .
+
 Your shared directory shows up as a WebDAV server on `http://127.0.0.1:9843/`. You can use a WebDAV client to access it, or `mount.davfs` to mount it.
 
 ## Note on Ubuntu Server 18.04
