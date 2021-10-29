@@ -25,7 +25,14 @@ Note on the `sendText` action: you can send [ASCII Control Codes](https://jkorpe
 
 The parameters like `name`, `text`, and `url` need to be URL encoded so they are received correctly. For example, if the VM "Ubuntu 20.04" should be addressed, the name parameter is "Ubuntu%2020.04". You can use apps like [Boop](https://apps.apple.com/app/id1518425043) or websites like [DuckDuckGo](https://duckduckgo.com/?q=URL+encode+Ubuntu+20.04&t=h_&ia=answer) or [Dan's Tools URL Encode Decode](https://www.url-encode-decode.com) to perform the encoding.
 
-## UTM for Mac Automation using Automator
+## UTM Automation using Shortcuts (macOS 12 Monterey and iOS)
+
+![Shortcuts screenshot. Description below.](https://user-images.githubusercontent.com/12073163/139502216-207df612-a1ae-4663-b63e-581d7b2088df.jpg)
+
+1. URL action with the parameter utm://start?name=Ubuntu%2020.04
+2. Open URLs action
+
+## UTM for Mac Automation using Automator (macOS 11 Big Sur)
 
 Here is an example Workflow created in [Automator](https://support.apple.com/guide/automator/welcome/mac):
 
