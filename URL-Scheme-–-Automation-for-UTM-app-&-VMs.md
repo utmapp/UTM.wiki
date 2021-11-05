@@ -32,6 +32,8 @@ The parameters like `name`, `text`, and `url` need to be URL encoded so they are
 1. URL action with the parameter utm://start?name=Ubuntu%2020.04
 2. Open URLs action
 
+[Download this shortcut](https://www.icloud.com/shortcuts/694ce443e0af409799805a903824b9ae).
+
 ## UTM for Mac Automation using Automator (macOS 11 Big Sur)
 
 Here is an example Workflow created in [Automator](https://support.apple.com/guide/automator/welcome/mac):
@@ -44,6 +46,6 @@ Here is an example Workflow created in [Automator](https://support.apple.com/gui
 
 ## Auto-start VM on Mac
 
-To start a VM automatically when you log in to your Mac, create an Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac).
+To start a VM automatically when you log in to your Mac, create a Shortcut or Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac).
 
 ![An Automator document is dragged into the System Preferences app. The System Preferences is showing the Users & Groups pane, Login Items section. The Automator document ends up in the list of Login Items.](https://user-images.githubusercontent.com/12073163/137601677-eade9d8f-e503-4db9-bb79-3aa3023064c9.jpg)
