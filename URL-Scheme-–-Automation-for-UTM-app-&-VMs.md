@@ -34,6 +34,18 @@ The parameters like `name`, `text`, and `url` need to be URL encoded so they are
 
 [Download this shortcut](https://www.icloud.com/shortcuts/694ce443e0af409799805a903824b9ae).
 
+## Start a VM automatically when you log in (macOS 12 Monterey)
+
+First, create a Shortcut to launch the VM as shown above. Then, select the shortcut in the list and choose File → Add to Dock.
+
+![UTM-shortcut-add-to-dock](https://user-images.githubusercontent.com/12073163/140542990-f8014e67-7835-4ed2-9629-666ae8b55573.jpg)
+
+The Shortcut will appear in your Dock. Hold down the ⌘ (cmd) key while clicking on the icon in the Dock to reveal the Shortcut file in Finder. A Finder window will open in the folder ~/Applications/. Add the Shortcut file to your Login Items (System Preferences → Users and Groups → Login Items):
+
+![UTM-start-vm-at-login-shortcuts](https://user-images.githubusercontent.com/12073163/140543255-c3aaa1a3-81c0-4586-a4f8-1f2fb30c430a.jpg)
+
+To stop the VM from starting at login, open the Login Items page again, select the Shortcut in the list, and press the minus button (-).
+
 ## UTM for Mac Automation using Automator (macOS 11 Big Sur)
 
 Here is an example Workflow created in [Automator](https://support.apple.com/guide/automator/welcome/mac):
@@ -44,8 +56,8 @@ Here is an example Workflow created in [Automator](https://support.apple.com/gui
 2. Extract URLs from Text
 3. Display Webpages
 
-## Auto-start VM on Mac
+## Start a VM automatically when you log in (macOS 11 Big Sur)
 
-To start a VM automatically when you log in to your Mac, create a Shortcut or Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac).
+To start a VM automatically when you log in to your Mac, create an Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac).
 
 ![An Automator document is dragged into the System Preferences app. The System Preferences is showing the Users & Groups pane, Login Items section. The Automator document ends up in the list of Login Items.](https://user-images.githubusercontent.com/12073163/137601677-eade9d8f-e503-4db9-bb79-3aa3023064c9.jpg)
