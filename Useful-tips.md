@@ -31,6 +31,15 @@ To successfully map a shared folder from within Windows XP, follow these steps:
 
 Firefox ESR 52.9.0 is the last version of Mozilla Firefox that supports Windows XP. You can download it [here](https://ftp.mozilla.org/pub/firefox/releases/52.9.0esr/win32/en-US/). If the installation fails, you need to patch your system first. Open Start, go to Windows Update and install all High Priority updates, then try to install Firefox again. To make the browsing even faster and safer, you can install uBlock Origin that blocks malicious and resource-heavy JavaScript ads. Firefox' official extension catalog contains an outdated version, but the latest version from [GitHub](https://github.com/gorhill/uBlock/releases/latest) is still compatible with Firefox 52.9.
 
+## Clipboard sync on 64-bit Windows XP
+When you download and run the latest Spice guest tools from [here](https://www.spice-space.org/download/windows/spice-guest-tools/), you'll get the following error message if you're using 64-bit version of Windows XP: "Windows XP 64 bit is an unsupported Windows version". Fortunately it is still possible to get the syncing to work:
+
+1) Extract the downloaded installation exe file inside your Downloads folder using 7-Zip
+2) Open Device Manager and you'll see a PCI device without a driver. Right click it, and choose to manually update driver. The following folder contains Windows XP x64 compatible driver:
+`C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\drivers\vioserial\2k3\amd64\`
+3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
+4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
+
 # Linux
 
 ## Mounting webdav shares
@@ -65,15 +74,6 @@ You can safely unmount by executing `sudo umount /mnt/dav`
    ```
 
 1. Run `sudo mount /mnt/dav`
-
-## Clipboard sync
-When you download and run the latest Spice guest tools from [here](https://www.spice-space.org/download/windows/spice-guest-tools/), you'll get the following error message if you're using 64-bit version of Windows XP: "Windows XP 64 bit is an unsupported Windows version". Fortunately it is still possible to get the syncing to work:
-
-1) Extract the downloaded installation exe file inside your Downloads folder using 7-Zip
-2) Open Device Manager and you'll see a PCI device without a driver. Right click it, and choose to manually update driver. The following folder contains Windows XP x64 compatible driver:
-`C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\drivers\vioserial\2k3\amd64\`
-3) Copy `vdagent.exe` from `C:\Documents and Settings\Administrator\My Documents\Downloads\spice-guest-tools-latest\32\` into your startup folder (by navigating to `shell:startup` in Windows Explorer).
-4) Restart the VM. It should now have a working clipboard sync between iOS and the VM.
 
 
 # ArchLinux aarch64
