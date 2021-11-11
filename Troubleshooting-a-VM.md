@@ -56,4 +56,14 @@ For example, the line `qemu-aarch64-softmmu: -netdev vmnet-macos,mode=bridged,id
 If you get an error popup in UTM, the error and more information will be in the last lines of the Debug Log. For example, an error occurred and this is from the end of the log file:
 
 ```log
+vrend_compile_shader: context error reported 2 "Xorg" Illegal shader 0
+shader failed to compile
+ERROR: 0:11: 'fsout_c0' : must explicitly specify all locations when using multiple fragment outputs
+ERROR: 0:13: 'fsout_c1' : must explicitly specify all locations when using multiple fragment outputs
+
+fs: 47 GLSL:
+   1: #version 300 es
+…
 ```
+
+This error alone is not sufficient to pinpoint what's wrong. Using the information from the QEMU arguments part of the log, the problem could be determined as a bug in the OpenGL 3D acceleration.
