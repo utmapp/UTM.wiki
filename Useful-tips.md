@@ -45,7 +45,7 @@ When you download and run the latest Spice guest tools from [here](https://www.s
 ## Mounting webdav shares
 This guides targets Ubuntu/Debian, so please adjust accordingly wherever appropriate. Adapted from [this guide](https://sleeplessbeastie.eu/2017/09/04/how-to-mount-webdav-share/)
 
-For both of these, you will need to install `dav2fs` (`sudo apt install dav2fs`).
+For both of these, you will need to install `dav2fs` (`sudo apt install dav2fs` or `sudo apt install davfs2` for arm64).
 
 ### Ad-hoc, manually
 1. Make mount folder (`sudo mkdir -p /mnt/dav` or any other dir you want)
