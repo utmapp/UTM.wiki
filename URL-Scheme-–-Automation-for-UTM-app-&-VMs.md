@@ -40,7 +40,7 @@ First, create a Shortcut to launch the VM as shown above. Then, select the short
 
 ![UTM-shortcut-add-to-dock](https://user-images.githubusercontent.com/12073163/140542990-f8014e67-7835-4ed2-9629-666ae8b55573.jpg)
 
-The Shortcut will appear in your Dock. Hold down the ⌘ (cmd) key while clicking on the icon in the Dock to reveal the Shortcut file in Finder. A Finder window will open in the folder ~/Applications/. Add the Shortcut file to your Login Items (System Preferences → Users and Groups → Login Items):
+The Shortcut will appear in your Dock. Hold down the ⌘ (cmd) key while clicking on the icon in the Dock to reveal the Shortcut file in Finder. A Finder window will open in the folder ~/Applications/. Add the Shortcut file to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac) (System Preferences → Users and Groups → Login Items):
 
 ![UTM-start-vm-at-login-shortcuts](https://user-images.githubusercontent.com/12073163/140543255-c3aaa1a3-81c0-4586-a4f8-1f2fb30c430a.jpg)
 
@@ -58,6 +58,6 @@ Here is an example Workflow created in [Automator](https://support.apple.com/gui
 
 ## Start a VM automatically when you log in (macOS 11 Big Sur)
 
-To start a VM automatically when you log in to your Mac, create an Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/mac).
+To start a VM automatically when you log in to your Mac, create an Automator workflow like above to start the VM you want. Then add it to your [Login Items](https://support.apple.com/guide/mac-help/open-items-automatically-when-you-log-in-mh15189/11.0/mac/11.0) (System Preferences → Users and Groups → Login Items).
 
 ![An Automator document is dragged into the System Preferences app. The System Preferences is showing the Users & Groups pane, Login Items section. The Automator document ends up in the list of Login Items.](https://user-images.githubusercontent.com/12073163/137601677-eade9d8f-e503-4db9-bb79-3aa3023064c9.jpg)
