@@ -2,6 +2,7 @@
 * [Install Guide](https://getutm.app/install/)
 * [Troubleshooting a VM](https://github.com/utmapp/UTM/wiki/Troubleshooting-a-VM)
 * [Known Issues](Known%20Issues)
+* [Troubleshooting UTM and system errors](https://github.com/utmapp/UTM/wiki/Troubleshooting-UTM-and-system-errors)
 * [Install Ubuntu ARM64 on Apple M1](Install%20Ubuntu%20ARM64%20on%20Apple%20M1)
 * [Install Windows ARM64 on Apple M1](Install%20Windows%20ARM64%20on%20Apple%20M1)
 * [How to expand an already created Linux VM's space?](https://github.com/utmapp/UTM/wiki/How-to-expand-an-already-created-Linux-VM's-space%3F)
