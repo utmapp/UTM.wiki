@@ -4,6 +4,7 @@ When you encounter an error message in UTM, it is often helpful to enable and ex
 
 **This Debug Log is required when submitting a new Issue relating to a VM problem. If you don't yet have the Debug Log, please get it before creating the issue. It is very easy to do and will help you and others understand and fix the problem.**
 
+**Note:** This does not apply to Apple Silicon VMs (running either macOS or Linux using Apple's Virtualization). There is no debug log option for these VMs.
 
 ## When do I not need to get a Debug Log?
 
