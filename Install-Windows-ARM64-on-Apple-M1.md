@@ -38,6 +38,8 @@
 
 8. Follow the Windows installer. If you have issues with the mouse, press the mouse capture button in the toolbar to send mouse input directly. Press Control+Option together to exit mouse capture mode. Sometimes, due to driver issues, you can enter and exit capture mode and the mouse cursor works normally again.
 
+> If you're installing Windows 11 ARM and get stuck on a "Connect to Network" screen: press shift-fn-f10 to open Command Prompt, type `oobe\bypassnro` and press enter, your VM will restart and you will unlock the option to skip this step.
+
 ![Step 8](images/windows_screen_8.png)
 
 9. Once installation is complete and you've logged in, we can proceed to install the guest tools. With the ISO mounted in the D: drive, open Windows Explorer and browse to `D:\`. Run `spice-guest-tools-xxx.exe` which should install all drivers along with QEMU agent, SPICE agent (for copy/paste and dynamic resolution), and shared directory.
