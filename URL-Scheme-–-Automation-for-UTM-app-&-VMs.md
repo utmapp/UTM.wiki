@@ -23,13 +23,13 @@ Note on the `sendText` action: you can send [ASCII Control Codes](https://jkorpe
 
 ## URL Parameter Encoding
 
-The parameters like `name`, `text`, and `url` need to be URL encoded so they are received correctly. For example, if the VM "Ubuntu 20.04" should be addressed, the name parameter is "Ubuntu%2020.04". You can use apps like [Boop](https://apps.apple.com/app/id1518425043) or websites like [DuckDuckGo](https://duckduckgo.com/?q=URL+encode+Ubuntu+20.04&t=h_&ia=answer) or [Dan's Tools URL Encode Decode](https://www.url-encode-decode.com) to perform the encoding.
+The parameters like `name`, `text`, and `url` need to be URL encoded so they are received correctly. For example, if the VM "Ubuntu 20.04" should be addressed, the name parameter is "Ubuntu%2020.04". If you're using Shortcuts "Open URL" action, this is done automatically. Otherwise you can use apps like [Boop](https://apps.apple.com/app/id1518425043) or websites like [DuckDuckGo](https://duckduckgo.com/?q=URL+encode+Ubuntu+20.04&t=h_&ia=answer) or [Dan's Tools URL Encode Decode](https://www.url-encode-decode.com) to perform the encoding.
 
 ## UTM Automation using Shortcuts (macOS 12 Monterey and iOS)
 
-![Shortcuts screenshot. Description below.](https://user-images.githubusercontent.com/12073163/139502216-207df612-a1ae-4663-b63e-581d7b2088df.jpg)
+![Shortcuts screenshot. Description below.](https://user-images.githubusercontent.com/12073163/180662436-b888ae8b-436c-4504-8bd2-97ed6b09eb6f.jpg)
 
-1. URL action with the parameter utm://start?name=Ubuntu%2020.04
+1. URL action with the parameter utm://start?name=Ubuntu 20.04
 2. Open URLs action
 
 [Download this shortcut](https://www.icloud.com/shortcuts/694ce443e0af409799805a903824b9ae).
