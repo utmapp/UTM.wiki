@@ -1,5 +1,5 @@
 * [FAQ](https://getutm.app/faq/)
-* [Install Guide](https://yip.su/2OGqj2)
+* [Install Guide](https://getutm.app/install/)
 * [Troubleshooting a VM](https://github.com/utmapp/UTM/wiki/Troubleshooting-a-VM)
 * [Known Issues](Known%20Issues)
 * [Troubleshooting UTM and system errors](https://github.com/utmapp/UTM/wiki/Troubleshooting-UTM-and-system-errors)
