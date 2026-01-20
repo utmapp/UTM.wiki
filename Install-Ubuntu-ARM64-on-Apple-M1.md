@@ -1,1 +1,0 @@
-Up to date instructions at https://mac.getutm.app/gallery/ubuntu-20-04
